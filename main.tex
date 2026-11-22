@@ -1,0 +1,106 @@
+% ============================================================
+%  JACE Manuscript — main.tex
+%  Journal of Advanced College of Engineering
+%  IEEE two-column format
+%  ── Edit each chapter file inside /Chapters/ ──
+% ============================================================
+
+\documentclass[10pt]{article}
+
+% ── Packages ────────────────────────────────────────────────
+\usepackage[a4paper,
+            top=1in, bottom=1in,
+            left=0.75in, right=0.75in]{geometry}
+
+\usepackage{times}           % Times New Roman (IEEE standard)
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\graphicspath{{graphics/}}   % put all images in /graphics/
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{cite}            % numbered citations [1], [2]
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[section]{placeins}   % keeps floats within their own section
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+
+% ── Header / Footer ─────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textit{JACE, Vol, 1}}
+\fancyhead[R]{\textit{Journal of Advanced College of Engineering}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Section heading styles (IEEE) ───────────────────────────
+% Level 1: Roman numeral, ALL CAPS, centred
+\titleformat{\section}
+  {\normalfont\bfseries\centering}
+  {\Roman{section}.}{0.5em}{\MakeUppercase}
+
+% Level 2: Letter, italic
+\titleformat{\subsection}
+  {\normalfont\itshape}
+  {\Alph{subsection}.}{0.5em}{}
+
+% Level 3: Number, italic, run-in
+\titleformat{\subsubsection}[runin]
+  {\normalfont\itshape}
+  {\arabic{subsubsection})}{0.5em}{}[:]
+
+% ── Caption styles ──────────────────────────────────────────
+\captionsetup[figure]{name=Fig.,labelsep=period,font=small}
+\captionsetup[table]{name=TABLE,labelsep=newline,
+                     font=small,labelfont=bf,position=above}
+
+% ============================================================
+%  TITLE BLOCK  (one-column span)
+% ============================================================
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries COMPARATIVE STUDY ON OPTICAL COHERENCE
+TOMOGRAPHY (OCT) RETINAL DISEASE SEGMENTATION}\\[0.8em]
+
+  \textsuperscript{}Dhiraj Pyakurel,
+  \textsuperscript{}Yokisha Poudel,
+  \textsuperscript{}Sushiksha Prasai,
+  \textsuperscript{}Shailee Acharya,
+  \textsuperscript{}Tisa Shrestha\\[0.4em]
+
+\textit{\textsuperscript{}Department of Electronics and Computer Engineering, Advanced College of Engineering and Management, Tribhuvan University, Nepal}\\[0.3em]
+ 
+
+  Received: -- \textbar{} Revised: -- \textbar{}
+  Accepted: -- \quad DOI: --\\[1em]
+\end{center}
+
+% ── Abstract ────────────────────────────────────────────────
+\input{Chapters/ch_0_abstract}
+
+% ── Chapters ────────────────────────────────────────────────
+\input{Chapters/ch_1_introduction}
+\FloatBarrier
+\input{Chapters/ch_2_literature_review}
+\FloatBarrier
+\input{Chapters/ch_3_methodology}
+\FloatBarrier
+\input{Chapters/ch_4_results_and_discussion}
+\FloatBarrier
+\input{Chapters/ch_5_conclusion}
+\FloatBarrier
+
+% ── Back matter ─────────────────────────────────────────────
+\input{Chapters/ch_6_acknowledgments}
+\input{Chapters/ch_7_author_contributions}
+\input{Chapters/ch_8_data_availability}
+\input{Chapters/ch_9_conflict_of_interest}
+
+% ── References ──────────────────────────────────────────────
+\bibliographystyle{IEEEtran}
+\bibliography{references/pst_I_references}
+\end{document}

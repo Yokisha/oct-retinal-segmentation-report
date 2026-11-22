@@ -1,0 +1,65 @@
+% ============================================================
+%  ch_1_introduction.tex
+%  JHCE Manuscript — Section I: Introduction
+%  Tips: broad → narrow, state research gap, end with
+%        contributions & paper structure. (1–2 pages max)
+% ============================================================
+
+\section{Introduction}
+
+Retinal diseases are among the leading causes of irreversible vision loss worldwide, 
+with Diabetic Macular Edema (DME) representing one of the most clinically prevalent 
+conditions, particularly in aging populations. Optical Coherence Tomography (OCT) has 
+emerged as the gold-standard non-invasive imaging modality in ophthalmology, offering 
+high-resolution, cross-sectional visualization of retinal layers that is critical for 
+early detection and longitudinal monitoring of such diseases \cite{ref1}. Despite its 
+diagnostic value, the interpretation of OCT images in clinical practice continues to 
+rely predominantly on manual evaluation by trained specialists --- a process that is 
+time-intensive, subject to inter-observer variability, and increasingly unsustainable 
+in the face of growing patient volumes.
+
+The integration of deep learning into medical image analysis has demonstrated 
+substantial promise in automating and augmenting diagnostic workflows. 
+Encoder-decoder architectures, most notably U-Net, have become foundational to 
+biomedical image segmentation owing to their ability to preserve spatial information 
+through skip connections while learning hierarchical feature representations \cite{ref2}. 
+Building upon this foundation, U-Net++ introduced densely connected skip pathways and 
+redesigned feature aggregation to improve segmentation of irregularly shaped structures 
+across multiple scales \cite{ref3}. Y-Net further extended this paradigm by 
+incorporating dual-input branches or multi-task learning outputs, enabling richer 
+contextual feature extraction than single-pathway models \cite{ref4}. These 
+architectures collectively represent the state of the art in retinal image 
+segmentation; however, a rigorous and systematic comparative evaluation of all three 
+on OCT-based DME segmentation remains absent from the literature.
+
+This gap is particularly significant in the Nepali clinical context. Consultations 
+with ophthalmologists at regional hospitals confirmed that DME is among the most 
+frequently encountered retinal conditions in daily practice, and that no AI-assisted 
+tool currently exists to support OCT image segmentation in these settings. The absence 
+of such tools amplifies the diagnostic burden on clinicians and limits the 
+standardization and scalability of retinal disease management.
+
+To address this gap, this paper presents a comparative study of U-Net, U-Net++, and 
+Y-Net for the automated segmentation of DME in OCT images, evaluated using standard 
+metrics including Dice Similarity Coefficient (DSC), Intersection over Union (IoU), 
+and pixel-wise accuracy. The primary contributions of this work are as follows:
+
+\begin{itemize}
+    \item A systematic comparative evaluation of three encoder-decoder architectures 
+    --- U-Net, U-Net++, and Y-Net --- on OCT-based DME segmentation under identical 
+    experimental conditions.
+
+    \item An analysis of each model's segmentation quality, architectural complexity, 
+    and training efficiency to provide clinically and computationally actionable 
+    insights.
+
+    \item A demonstration of the feasibility of AI-assisted OCT image segmentation 
+    as a diagnostic support tool in resource-constrained clinical environments.
+\end{itemize}
+
+The remainder of this paper is organized as follows. Section~\ref{sec:related} reviews 
+related work in deep learning-based retinal image segmentation. 
+Section~\ref{sec:methodology} describes the dataset, preprocessing pipeline, and model 
+architectures. Section~\ref{sec:results} presents the experimental results and 
+comparative analysis. Section~\ref{sec:discussion} discusses findings, limitations, 
+and future directions, followed by the conclusion in Section~\ref{sec:conclusion}.

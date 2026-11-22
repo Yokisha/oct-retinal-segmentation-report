@@ -1,0 +1,63 @@
+% ============================================================
+%  ch_3_methodology.tex
+%  JHCE Manuscript — Section III: Methodology
+%  Tips: describe approach step-by-step so work is reproducible.
+%        Figures → bottom of column. Tables → top of column.
+%        Refer figures as Fig.~\ref{} and tables as Table~\ref{}.
+% ============================================================
+
+\section{Methodology}
+\label{sec:method}
+
+Explain how the research is conducted.
+Describe the overall approach, system design, model, or framework.
+Include algorithms, equations, and workflow where necessary.
+
+\subsection{System Model}
+
+Clearly mention data sources, tools, and assumptions.
+Present the process step-by-step so the work can be reproduced.
+
+% ── Sample equation ──────────────────────────────────────────
+\begin{equation}
+  y = f(x;\,\theta) + \epsilon
+  \label{eq:model}
+\end{equation}
+
+where $\theta$ represents the model parameters and $\epsilon$ is
+the error term.
+
+\subsection{Dataset}
+
+Describe the dataset: source, size, splits, preprocessing steps.
+
+% ── Sample figure (place at bottom of column) ────────────────
+% Uncomment and replace with your image file in /graphics/
+%
+% \begin{figure}[b]
+%   \centering
+%   \includegraphics[width=\columnwidth]{fig1_architecture.png}
+%   \caption{System architecture overview.}
+%   \label{fig:arch}
+% \end{figure}
+
+\subsection{Algorithm / Proposed Method}
+
+Describe your proposed algorithm or method.
+Reference the figure in text: as shown in Fig.~1, \ldots
+
+% ── Sample table (place at top of column) ────────────────────
+% \begin{table}[ht]
+%   \caption{Hyperparameters Used in This Study}
+%   \label{tab:params}
+%   \centering
+%   \begin{tabular}{lc}
+%     \toprule
+%     Parameter       & Value \\
+%     \midrule
+%     Learning rate   & 0.001 \\
+%     Batch size      & 32    \\
+%     Epochs          & 100   \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}

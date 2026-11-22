@@ -1,0 +1,139 @@
+% ============================================================
+%  ch_2_literature_review.tex
+%  JHCE Manuscript — Section II: Literature Review
+%  Tips: group similar works, compare approaches & limitations,
+%        clearly identify the research gap.
+% ============================================================
+
+\section{Literature Review}
+Medical image segmentation using deep learning has evolved rapidly over the past 
+decade, with encoder-decoder architectures emerging as the dominant paradigm for 
+pixel-wise classification tasks. This section synthesizes existing research across 
+three thematic clusters relevant to the present study: foundational segmentation 
+architectures, OCT-specific retinal fluid segmentation methods, and multi-task or 
+frequency-aware extensions of standard models.
+
+\subsection{Foundational Encoder-Decoder Architectures}
+
+The encoder-decoder architecture was established as a cornerstone of biomedical 
+image segmentation by Ronneberger et al., whose U-Net model demonstrated that a 
+symmetric contracting-expansive path with skip connections could achieve precise 
+localization even from limited annotated data \cite{u-netarch}. By concatenating 
+high-resolution feature maps from the encoder to corresponding decoder layers, U-Net 
+effectively preserves spatial detail while capturing semantic context --- a property 
+especially valuable when segmenting small and structurally complex regions such as 
+retinal lesions. Its simplicity, parameter efficiency, and strong generalization have 
+made it the de facto baseline for virtually all subsequent medical segmentation 
+architectures.
+
+Building directly on this foundation, Zhou et al.\ proposed UNet++, which addresses 
+a fundamental limitation of U-Net: the semantic gap between encoder and decoder 
+feature maps of corresponding resolution \cite{l7}. UNet++ resolves this through 
+nested and densely connected skip pathways, inserting intermediate convolutional 
+layers between encoder and decoder nodes to progressively reconcile low-level and 
+high-level representations. Combined with deep supervision at multiple decoder depths 
+to stabilize gradient flow, UNet++ demonstrated statistically significant improvements 
+over U-Net across diverse medical imaging modalities --- including lung nodule 
+segmentation in CT, liver segmentation, nuclei segmentation in microscopy, and colon 
+polyp detection --- with average IoU gains of 3.4--3.9 points \cite{l7}. Despite 
+these gains, UNet++ has primarily been validated on non-retinal datasets, and its 
+performance on OCT-based fluid segmentation, where lesion boundaries are subtle and 
+diffuse, has not been systematically studied.
+
+Multi-scale context fusion has been identified as another productive direction. A 
+UNet-based method employing a scale-aware feature fusion module assigned differential 
+weights to features extracted at multiple encoding scales, improving segmentation of 
+histopathological images without proportional increases in computational cost 
+\cite{n3}. While this approach demonstrated the value of scale-aware feature 
+integration, it was designed for tissue-level histopathology rather than fluid-layer 
+segmentation in OCT, limiting its direct applicability.
+
+\subsection{OCT Retinal Fluid and DME Segmentation}
+
+Segmentation of retinal fluid in OCT images presents distinct challenges relative to 
+general medical image segmentation: fluid pockets are often thin, irregularly shaped, 
+and distributed across multiple retinal layers with low contrast boundaries. Several 
+dedicated methods have attempted to address these characteristics. An 
+order-constrained regression approach demonstrated that predicting retinal layer 
+positions as a regression problem --- while enforcing anatomical ordering constraints 
+--- yielded sub-pixel accuracy in layer boundary delineation and strong correlation 
+with expert-annotated fluid volumes \cite{l1}. This regression-based paradigm offers 
+scalability to large OCT populations, though it is primarily oriented toward layer 
+boundary detection rather than fluid region segmentation per se.
+
+A U-Net-based model for retinal sublayer segmentation using a ResNet34 encoder 
+reported high Dice Similarity Coefficients across retinal layers, confirming the 
+encoder-decoder architecture's suitability for this domain \cite{l3}. However, 
+validation was limited to a single dataset, raising concerns about generalizability 
+across scanner types and disease severity levels.
+
+To improve fluid segmentation accuracy for both DME and Age-related Macular 
+Degeneration (AMD), a precision segmentation model incorporating residual blocks, 
+inception modules, and multiscale attention mechanisms was proposed, taking both 
+enhanced OCT images and edge maps as dual inputs \cite{n2}. The use of structural 
+edge information as a secondary input stream is a methodologically notable choice 
+that partially compensates for the indistinct boundaries characteristic of retinal 
+fluid. Similarly, the MCFAR-Net architecture introduced a two-stage Context Feature 
+Enhancive Module (CFEM) pipeline, where contrastive loss was used in the first stage 
+to prioritize multi-scale feature maps for thick fluid regions, with the second stage 
+refining segmentation of fine-grained fluid pockets \cite{n1}. A Feature Synthesizer 
+module then fused probabilistic outputs from both stages to reduce misclassification 
+errors. While MCFAR-Net reports strong performance in early-stage DME detection, 
+the architecture's complexity introduces additional training overhead and its 
+evaluation is limited to a single domain.
+
+\subsection{Y-Net Variants and Frequency-Aware Segmentation}
+
+The Y-Net architecture has been instantiated in several distinct forms across the 
+literature, reflecting two different conceptual lineages. In one lineage, Y-Net is 
+defined as a dual-branch structure designed for simultaneous segmentation and 
+classification. Mehta et al.\ applied this formulation to breast biopsy whole-slide 
+images, demonstrating that joint optimization of pixel-level tissue segmentation and 
+image-level diagnostic classification yielded a 7\% accuracy improvement over 
+state-of-the-art classification baselines \cite{l9}. The sum-skip-concatenate 
+operation used in this variant offers memory efficiency over standard 
+concatenation-based skip connections, and compatibility with pre-trained backbone 
+networks adds transferability. However, this formulation is task-specific to 
+classification-coupled segmentation and has not been applied to OCT fluid 
+segmentation.
+
+In a second and more directly relevant lineage, Farshad et al.\ proposed a 
+spatiospectral Y-Net for retinal OCT segmentation employing parallel spatial and 
+spectral encoding pathways: one branch uses standard convolutions to learn spatial 
+features while the other applies Fourier transforms to capture global 
+frequency-domain representations, with both streams merged in a shared decoder 
+\cite{l6}. This design explicitly exploits the observation that retinal fluid regions 
+exhibit characteristic spectral signatures, achieving a 13\% relative improvement in 
+fluid segmentation Dice score over U-Net with fewer parameters. Ablation studies 
+confirmed that spectral-domain features are the primary driver of Y-Net's gains over 
+the spatial-only baseline.
+
+A further extension, Denoising Y-Net (DeY-Net), appended an auxiliary denoising 
+decoder to the Y-Net backbone combined with Denoising Test-Time Adaptation (DeTTA) 
+to address domain generalization across heterogeneous acquisition environments 
+\cite{n4}. This work identifies domain shift as a persistent and underexplored 
+challenge in medical image segmentation, particularly for datasets acquired across 
+different OCT scanner manufacturers. A more recent multi-scale analysis-driven 
+reformulation of Y-Net incorporated wavelet-based frequency decomposition to 
+explicitly model high- and low-frequency image components, outperforming U-Net, 
+UNet++, and other baselines across multiple benchmark datasets \cite{l5}. Despite 
+these results, this variant has not been evaluated on retinal OCT data.
+
+\subsection{Research Gap}
+
+The body of literature reviewed above reveals two converging limitations. First, 
+while U-Net \cite{u-netarch}, UNet++ \cite{l7}, and various Y-Net formulations 
+\cite{l6, l5, l9} have each demonstrated strong segmentation performance across a 
+range of medical imaging tasks, no study has conducted a controlled, head-to-head 
+comparative evaluation of all three architectures on the same OCT dataset under 
+identical experimental conditions. Existing comparisons are either pairwise, 
+conducted across different datasets, or embedded within studies that primarily 
+propose a novel architecture rather than benchmark existing ones \cite{n1, n2, n3}. 
+This makes it difficult to draw reliable conclusions about the relative strengths, 
+computational trade-offs, and failure modes of each model for OCT-based DME 
+segmentation specifically. Second, the clinical deployment context --- particularly 
+in low-resource settings such as Nepal, where no AI-assisted OCT analysis tool 
+currently exists --- has received no attention in the prior literature. The present 
+study addresses both gaps by providing a systematic, reproducible comparative 
+evaluation of U-Net, UNet++, and Y-Net for DME segmentation in OCT images, offering 
+insights directly relevant to resource-constrained clinical adoption.
