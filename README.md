@@ -1,27 +1,14 @@
-# OCT Retinal Segmentation: U-Net, U-Net++ and Y-Net
+# OCT Retinal Segmentation: project report
 
-This repository contains the LaTeX source for the research report on retinal Optical Coherence Tomography (OCT) image segmentation using U-Net, U-Net++ and a custom dual-decoder Y-Net for diabetic macular edema (DME) and intraretinal fluid (IRF) segmentation.
+The LaTeX source of my final-year project report. It compares U-Net, U-Net++ and a Y-Net with two decoders for marking diabetic macular edema (DME) and intraretinal fluid (IRF) in OCT scans of the retina.
 
-## Report
+- `main.tex` is the main file
+- `Chapters/` has the chapters
+- `graphics/` has the figures
+- `references/` has the bibliography
 
-The report presents the research methodology, model architectures, experimental evaluation and findings of the OCT retinal segmentation study.
+To build it, open the folder in Overleaf, or compile `main.tex` a few times so the references show up.
 
-## Repository Structure
+The training code is in [oct-segmentation-ynet](https://github.com/Yokisha/oct-segmentation-ynet) and the web page is in [medscan-ai-interface](https://github.com/Yokisha/medscan-ai-interface).
 
-- `main.tex` – Main LaTeX document
-- `Chapters/` – Individual report chapters
-- `graphics/` – Figures, diagrams and images used in the report
-- `references/` – Bibliography and reference files
-
-## Compilation
-
-The report is written in LaTeX. The main document is `main.tex`. It can be compiled using Overleaf or a local LaTeX distribution. Multiple compilation passes may be required to resolve citations and references.
-
-## Related Repositories
-
-- [OCT Retinal Segmentation – Model Training](https://github.com/Yokisha/oct-segmentation-ynet)
-- [MedScan AI Interface](https://github.com/Yokisha/medscan-ai-interface)
-
-## License
-
-This repository contains academic research documentation and LaTeX source. Please contact the repository owner regarding reuse or redistribution.
+Please ask me before reusing or sharing the report.
